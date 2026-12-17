@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduFlow — Plataforma de Cursos Online</title>
+  <meta name="description" content="EduFlow: descubra cursos online organizados, informações claras e matrícula simples." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- Cabeçalho consistente em todas as telas -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" data-nav="inicio" aria-label="EduFlow - Página inicial">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-name">EduFlow</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Abrir menu de navegação"
+      >
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li>
+            <a href="#inicio" class="nav-link is-active" data-nav="inicio" aria-current="page">Início</a>
+          </li>
+          <li>
+            <a href="#cursos" class="nav-link" data-nav="listagem">Explorar cursos</a>
+          </li>
+          <li>
+            <button type="button" class="nav-link nav-btn-link" id="btn-my-courses">
+              Meus cursos
+              <span class="badge-count" id="my-courses-count" hidden>0</span>
+            </button>
+          </li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-sm header-cta" id="btn-auth">Entrar</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Região de feedback acessível -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" class="main-content" tabindex="-1">
+    <!-- TELA 01: TELA INICIAL -->
+    <section id="screen-inicio" class="screen is-active" aria-labelledby="home-title">
+      <div class="container">
+        <header class="page-intro">
+          <h1 id="home-title" class="page-title">Aprenda no seu ritmo</h1>
+          <p class="page-subtitle">Cursos práticos para desenvolver novas habilidades e impulsionar sua carreira.</p>
+        </header>
+
+        <div class="hero-card">
+          <div class="hero-content">
+            <h2 class="hero-heading">Seu próximo passo começa aqui.</h2>
+            <p class="hero-text">Descubra formações estruturadas e aprenda com quem domina.</p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="btn-hero-explore">
+                Explorar cursos
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-emblem-card">
+              <svg viewBox="0 0 64 64" width="68" height="68" fill="none">
+                <path d="M32 4L38.5 25.5L60 32L38.5 38.5L32 60L25.5 38.5L4 32L25.5 25.5L32 4Z" fill="white" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <section class="featured-section" aria-labelledby="featured-heading">
+          <div class="section-header">
+            <h2 id="featured-heading" class="section-title">Cursos em destaque</h2>
+            <a href="#cursos" class="text-link" data-nav="listagem">Ver todos os cursos →</a>
+          </div>
+          <div id="featured-grid" class="courses-grid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TELA 02: LISTAGEM DE CURSOS -->
+    <section id="screen-listagem" class="screen" aria-labelledby="catalog-title" hidden>
+      <div class="container">
+        <header class="page-intro">
+          <h1 id="catalog-title" class="page-title">Explore nossos cursos</h1>
+          <p class="page-subtitle">Encontre a formação ideal para seus objetivos.</p>
+        </header>
+
+        <form id="search-form" class="search-bar" role="search" aria-label="Buscar cursos">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20L16.65 16.65"></path>
+            </svg>
+            <label for="search-input" class="sr-only">Buscar por curso, instrutor ou habilidade</label>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Buscar por curso, instrutor ou habilidade..."
+              autocomplete="off"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-search">Buscar</button>
+        </form>
+
+        <div class="filter-block">
+          <span class="filter-label" id="filter-label">Categorias</span>
+          <div class="filter-pills" role="group" aria-labelledby="filter-label" id="category-filters">
+            <button type="button" class="filter-pill is-active" data-category="Todos" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-pill" data-category="Design" aria-pressed="false">Design</button>
+            <button type="button" class="filter-pill" data-category="Programação" aria-pressed="false">Programação</button>
+            <button type="button" class="filter-pill" data-category="Negócios" aria-pressed="false">Negócios</button>
+          </div>
+        </div>
+
+        <p class="results-status" id="results-status" aria-live="polite"></p>
+
+        <div id="catalog-grid" class="courses-grid"></div>
+
+        <div id="catalog-empty" class="empty-state" hidden>
+          <p class="empty-title">Nenhum curso encontrado para essa busca.</p>
+          <p class="empty-subtitle">Tente usar outros termos ou limpar os filtros selecionados.</p>
+          <button type="button" class="btn btn-secondary" id="btn-clear-filters">Limpar busca e filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 03: DETALHES DO CURSO -->
+    <section id="screen-detalhes" class="screen" aria-labelledby="detail-title" hidden>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Caminho de navegação">
+          <a href="#inicio" data-nav="inicio">Início</a>
+          <span aria-hidden="true">/</span>
+          <a href="#cursos" data-nav="listagem">Cursos</a>
+          <span aria-hidden="true">/</span>
+          <span id="detail-breadcrumb-current" class="breadcrumb-current">Curso</span>
+        </nav>
+
+        <div class="detail-top-bar">
+          <h1 id="detail-title" class="page-title">Título do Curso</h1>
+          <button type="button" class="btn btn-ghost btn-back" id="btn-detail-back">
+            ← Voltar ao catálogo
+          </button>
+        </div>
+
+        <div class="detail-layout">
+          <div class="detail-main">
+            <div id="detail-preview" class="detail-preview" role="region" aria-label="Prévia do curso">
+              <img id="detail-preview-image" class="detail-preview-image" src="" alt="" hidden />
+              <div class="detail-preview-scrim" aria-hidden="true"></div>
+              <div class="preview-badge" id="detail-category-badge">Categoria</div>
+              <button type="button" class="preview-play-btn" id="btn-preview-play" aria-label="Assistir aula demonstrativa">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+              </button>
+              <span class="preview-caption" id="preview-caption">Clique para assistir à apresentação do curso</span>
+            </div>
+
+            <article class="info-card">
+              <h2 class="info-card-title">Sobre este curso</h2>
+              <p id="detail-description" class="detail-description"></p>
+              <dl class="detail-meta-list">
+                <div class="meta-item">
+                  <dt>Professor</dt>
+                  <dd id="detail-instructor">—</dd>
+                </div>
+                <div class="meta-item">
+                  <dt>Duração</dt>
+                  <dd id="detail-duration">—</dd>
+                </div>
+                <div class="meta-item">
+                  <dt>Nível</dt>
+                  <dd id="detail-level">—</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="info-card">
+              <h2 class="info-card-title">Conteúdo do curso</h2>
+              <ol id="detail-syllabus" class="syllabus-list"></ol>
+            </article>
+          </div>
+
+          <aside class="detail-sidebar" aria-label="Resumo e inscrição">
+            <div class="enroll-card">
+              <h2 id="sidebar-course-title" class="enroll-card-title">Curso</h2>
+              <div class="rating-row" aria-label="Avaliação do curso">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span id="sidebar-rating" class="rating-text">4,9</span>
+              </div>
+              <p id="sidebar-summary" class="enroll-card-summary"></p>
+
+              <div class="price-block">
+                <span class="price-label">Investimento</span>
+                <strong id="sidebar-price" class="price-value">R$ 0,00</strong>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-block btn-lg" id="btn-go-enroll">
+                Inscrever-se
+              </button>
+
+              <ul class="perks-list">
+                <li>✓ Acesso vitalício ao curso</li>
+                <li>✓ Certificado de conclusão</li>
+                <li>✓ Suporte da comunidade</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 04: PROCESSO DE INSCRIÇÃO -->
+    <section id="screen-inscricao" class="screen" aria-labelledby="enroll-title" hidden>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Caminho de navegação">
+          <a href="#inicio" data-nav="inicio">Início</a>
+          <span aria-hidden="true">/</span>
+          <a href="#cursos" data-nav="listagem">Cursos</a>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="breadcrumb-link-btn" id="breadcrumb-back-detail">Detalhes</button>
+          <span aria-hidden="true">/</span>
+          <span class="breadcrumb-current">Inscrição</span>
+        </nav>
+
+        <header class="page-intro">
+          <h1 id="enroll-title" class="page-title">Finalize sua inscrição</h1>
+          <p class="page-subtitle">Preencha os campos obrigatórios para concluir a matrícula.</p>
+        </header>
+
+        <div class="checkout-layout">
+          <form id="enrollment-form" class="form-card" novalidate>
+            <div class="form-card-header">
+              <h2 class="info-card-title">Seus dados</h2>
+              <span class="required-legend"><span class="req-mark">*</span> Campos obrigatórios</span>
+            </div>
+
+            <div class="form-group">
+              <label for="input-name" class="form-label">
+                Nome completo <span class="req-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="input-name"
+                name="name"
+                class="form-control"
+                placeholder="Ex.: Maria Oliveira Silva"
+                autocomplete="name"
+                required
+                aria-required="true"
+                aria-describedby="error-name"
+              />
+              <p class="field-error" id="error-name" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="input-email" class="form-label">
+                E-mail <span class="req-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="input-email"
+                name="email"
+                class="form-control"
+                placeholder="voce@exemplo.com"
+                autocomplete="email"
+                required
+                aria-required="true"
+                aria-describedby="error-email"
+              />
+              <p class="field-error" id="error-email" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="input-phone" class="form-label">
+                Telefone <span class="req-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="tel"
+                id="input-phone"
+                name="phone"
+                class="form-control"
+                placeholder="(00) 00000-0000"
+                autocomplete="tel"
+                inputmode="numeric"
+                maxlength="15"
+                required
+                aria-required="true"
+                aria-describedby="error-phone"
+              />
+              <p class="field-error" id="error-phone" role="alert"></p>
+            </div>
+
+            <div class="form-group form-group-checkbox">
+              <label class="checkbox-label" for="input-terms">
+                <input
+                  type="checkbox"
+                  id="input-terms"
+                  name="terms"
+                  required
+                  aria-required="true"
+                  aria-describedby="error-terms"
+                />
+                <span>Aceito os termos de uso e a política de privacidade <span class="req-mark" aria-hidden="true">*</span></span>
+              </label>
+              <p class="field-error" id="error-terms" role="alert"></p>
+            </div>
+
+            <div id="already-enrolled-alert" class="info-banner" role="status" hidden>
+              <span>Você já está matriculado neste curso.</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-open-already-enrolled">Acessar meu curso</button>
+            </div>
+
+            <div id="form-summary-error" class="form-alert" role="alert" hidden>
+              Por favor, corrija os campos destacados antes de confirmar sua inscrição.
+            </div>
+          </form>
+
+          <aside class="summary-card" aria-label="Resumo de inscrição">
+            <h2 class="info-card-title">Resumo de inscrição</h2>
+
+            <div class="summary-course-box">
+              <span class="summary-course-tag" id="summary-category">Categoria</span>
+              <strong class="summary-course-name" id="summary-course-name">Curso selecionado</strong>
+              <span class="summary-course-meta" id="summary-course-meta">Acesso imediato</span>
+            </div>
+
+            <div class="summary-total-row">
+              <span>Total</span>
+              <strong class="summary-total-value" id="summary-price">R$ 0,00</strong>
+            </div>
+
+            <button type="submit" form="enrollment-form" class="btn btn-primary btn-block btn-lg" id="btn-confirm-enroll">
+              Confirmar inscrição
+            </button>
+
+            <button type="button" class="btn btn-ghost btn-block btn-return-course" id="btn-enroll-back">
+              ← Voltar aos detalhes do curso
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 05: CONFIRMAÇÃO -->
+    <section id="screen-confirmacao" class="screen" aria-labelledby="confirm-title" hidden>
+      <div class="container">
+        <header class="page-intro">
+          <h1 id="confirm-title" class="page-title">Inscrição confirmada</h1>
+          <p class="page-subtitle">Seu acesso já está disponível.</p>
+        </header>
+
+        <div class="confirmation-card">
+          <div class="confirm-icon-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+
+          <h2 class="confirm-heading">Matrícula realizada com sucesso!</h2>
+          <p class="confirm-message">
+            Você já pode começar o curso <strong id="confirm-course-name">Design de Interfaces</strong>.
+          </p>
+          <p class="confirm-submessage">
+            Enviamos os detalhes da matrícula para <strong id="confirm-user-email">voce@exemplo.com</strong>.
+          </p>
+
+          <div class="confirm-protocol" id="confirm-protocol">Protocolo #EF-2026-0001</div>
+
+          <div class="confirm-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-access-course">
+              Acessar meu curso
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-back-home">
+              Voltar ao início
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span><strong>EduFlow</strong> — Plataforma de cursos online</span>
+      </div>
+      <p class="footer-meta">Projeto de IHC • Usabilidade, Hierarquia Visual e Acessibilidade (WCAG 2.2)</p>
+    </div>
+  </footer>
+
+  <!-- Modal Meus Cursos / Prévia / Login (suporte sem poluir o fluxo principal) -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Título</h2>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Fechar janela">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
